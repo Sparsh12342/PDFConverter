@@ -1,0 +1,55 @@
+# PDF Extraction Pipeline – Batch Runner
+
+This project extracts clean text, structured tables, compensation measures,
+monthly attainment data, and pie-chart components from PDF files.
+
+The main entry point for batch processing is `batchExtrack.py`, which runs the
+full extraction pipeline on every PDF in a folder.
+
+---
+
+## What `batchExtrack.py` Does
+
+`batchExtrack.py` is a batch runner that:
+
+1. Prompts you for a folder path containing PDF files
+2. Validates the folder and finds all `.pdf` files
+3. Creates an `outputs/` folder inside the input folder
+4. Runs the full extraction pipeline on each PDF
+5. Writes one extracted text file per PDF into the `outputs/` folder
+
+Each PDF is processed using the logic in `core.py`, which coordinates:
+- layout cleanup
+- table extraction
+- graphic measure parsing
+- monthly attainment parsing
+- pie-chart OCR
+
+---
+
+## Requirements
+
+### Python Version
+Python 3.9 or newer is recommended.
+
+---
+
+## Required Libraries
+
+This project relies on the following external libraries:
+
+- pdfminer.six – PDF layout analysis and text zoning
+- pdfplumber – structured table extraction
+- pymupdf (fitz) – graphic measures and block-based parsing
+- pillow – image handling (used by OCR)
+- paddleocr – OCR for pie-chart style components
+- paddlepaddle – backend required by PaddleOCR
+
+---
+
+## Install All Dependencies
+
+Run the following command in your virtual environment or system Python:
+
+```bash
+pip install pdfminer.six pdfplumber pymupdf pillow paddleocr paddlepaddle
